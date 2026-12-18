@@ -1,6 +1,6 @@
 [package]
 name = "whisper-secretary"
-version = "2.4.0"
+version = "2.4.1"
 description = "Desktop voice transcription for macOS and Windows"
 authors = ["Whisper Secretary contributors"]
 edition = "2021"

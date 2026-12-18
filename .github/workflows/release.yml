@@ -91,7 +91,7 @@ jobs:
           targets: ${{ matrix.rust-target }}
 
       - name: Cache Rust build artifacts
-        uses: swatinem/rust-cache@42dc69e1aa15d09112580998cf2ef0119e2e91ae # v2
+        uses: swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2
         with:
           workspaces: ./src-tauri -> target
 
@@ -140,7 +140,7 @@ jobs:
           $config | ConvertTo-Json -Depth 100 | Set-Content $configPath -Encoding utf8
 
       - name: Build and upload release assets
-        uses: tauri-apps/tauri-action@fce9c6108b31ea247710505d3aaaa893ee6768d4 # v0
+        uses: tauri-apps/tauri-action@84b9d35b5fc46c1e45415bdb6144030364f7ebc5 # v0
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:

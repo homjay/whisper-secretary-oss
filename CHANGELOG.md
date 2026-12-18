@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.4.1
+
+- Fix version checks on Windows checkouts with CRLF line endings.
+- Prepare Windows x64 and macOS Apple Silicon and Intel installers.
+
 ## 2.4.0
 
 First public source release for Windows and macOS.
