@@ -1,0 +1,13 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "mini",
+  "description": "Minimal capability for the recorder overlay",
+  "windows": [
+    "mini"
+  ],
+  "permissions": [
+    "core:default",
+    "store:allow-load",
+    "store:allow-get"
+  ]
+}

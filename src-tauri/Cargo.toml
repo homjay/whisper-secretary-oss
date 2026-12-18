@@ -1,0 +1,68 @@
+[package]
+name = "whisper-secretary"
+version = "2.4.0"
+description = "Desktop voice transcription for macOS and Windows"
+authors = ["Whisper Secretary contributors"]
+edition = "2021"
+license = "GPL-3.0-or-later"
+
+# See more keys and their definitions at https://doc.rust-lang.org/cargo/reference/manifest.html
+
+[lib]
+# The `_lib` suffix may seem redundant but it is necessary
+# to make the lib name unique and wouldn't conflict with the bin name.
+# This seems to be only an issue on Windows, see https://github.com/rust-lang/cargo/issues/8519
+name = "whisper_secretary_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2.5.4", features = [] }
+
+[dependencies]
+tauri = { version = "2.10.1", features = ["macos-private-api", "protocol-asset", "tray-icon"] }
+tauri-plugin-opener = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+base64 = "0.22.1"
+tauri-plugin-store = "2.4.2"
+tauri-plugin-notification = "2.3.3"
+tauri-plugin-single-instance = "2"
+reqwest = { version = "0.13.1", features = ["json", "form"] }
+tokio-tungstenite = { version = "0.28.0", features = ["native-tls"] }
+futures-util = "0.3.31"
+url = "2.5.8"
+uuid = { version = "1.20.0", features = ["v4"] }
+flate2 = "1.1.9"
+
+[target.'cfg(not(any(target_os = "android", target_os = "ios")))'.dependencies]
+cpal = "0.17.1"
+hound = "3.5.1"
+reqwest = { version = "0.13.1", features = ["multipart", "json"] }
+tauri-plugin-clipboard-manager = "2.3.2"
+tauri-plugin-global-shortcut = "2.3.1"
+thiserror = "2.0.18"
+tokio = { version = "1.49.0", features = ["full"] }
+
+[target.'cfg(target_os = "windows")'.dependencies]
+windows = { version = "0.61.3", features = [
+    "Win32_Media_Audio",
+    "Win32_Media_Audio_Endpoints",
+    "Win32_System_Com",
+    "Win32_Foundation",
+    "Win32_UI_Shell_PropertiesSystem",
+    "Win32_System_Com_StructuredStorage",
+    "Win32_System_Variant",
+    "Win32_UI_Input_KeyboardAndMouse",
+    "Win32_UI_WindowsAndMessaging",
+    "Media",
+] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+core-graphics = "0.24"
+macos-accessibility-client = "0.0.2"
+
+# wayland-scanner 0.31.10 on crates.io still pins vulnerable quick-xml 0.39.
+# Upstream has updated the same crate version to quick-xml 0.41 but has not
+# published it yet, so pin the audited upstream revision until the next release.
+[patch.crates-io]
+wayland-scanner = { git = "https://github.com/Smithay/wayland-rs.git", rev = "249f35c8ce18c8a8000c627ffe04ac235bc0764f" }
